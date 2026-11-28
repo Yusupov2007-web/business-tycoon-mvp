@@ -103,7 +103,9 @@ Vite proxy `/api` va `/ws` so‘rovlarini avtomatik `localhost:8000` ga yo‘nal
 
 Demo rejim ishlaydi: `DEV_MODE=true`, PostgreSQL/Redis kerak emas. **Eslatma:** bepul rejada fayl tizimi doimiy emas — server qayta ishga tushganda SQLite ma’lumotlari nolga qaytadi. Doimiy saqlash uchun Render Postgres ulanish satrini `DB_URL_OVERRIDE` o‘rniga qo‘ying.
 
-Bot va domen tayyor bo‘lgach Render Dashboard → Environment ga `DEV_MODE=false`, `BOT_TOKEN`, `WEBAPP_URL`, `CORS_ORIGINS` qiymatlarini kiriting va qayta deploy qiling.
+Alohida domen xarid qilish **shart emas**: Render bergan `https://...onrender.com` manzili ham HTTPS hisoblanadi va bot tugmasida ishlatiladi. `WEBAPP_URL` ko‘rsatilmasa, u avtomatik `RENDER_EXTERNAL_URL` dan olinadi.
+
+Bot token olgach Render Dashboard → Environment ga `DEV_MODE=false`, `BOT_TOKEN`, `CORS_ORIGINS=https://...onrender.com` qiymatlarini kiriting va qayta deploy qiling. Keyin BotFather’da `/setdomain` bilan shu `...onrender.com` domenini tasdiqlang.
 
 ---
 

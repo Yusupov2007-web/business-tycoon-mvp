@@ -1,7 +1,9 @@
 """Loyiha sozlamalari: barcha qiymatlar .env faylidan o'qiladi."""
 
+import os
 from functools import lru_cache
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -21,7 +23,10 @@ class Settings(BaseSettings):
 
     # Telegram
     bot_token: str = ""
-    webapp_url: str = "http://localhost:5173/"
+    # Render kabi platformalar RENDER_EXTERNAL_URL ni o'zi beradi.
+    webapp_url: str = Field(
+        default_factory=lambda: os.getenv("RENDER_EXTERNAL_URL", "http://localhost:5173/")
+    )
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
     init_data_max_age: int = 86400  # 24 soat
 
