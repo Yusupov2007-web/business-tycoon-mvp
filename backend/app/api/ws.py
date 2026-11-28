@@ -9,7 +9,7 @@ from starlette.websockets import WebSocketState
 
 from app.auth import identity_from_query
 from app.database import SessionLocal
-from app.redis_client import EVENTS_CHANNEL, redis_client
+from app.redis_client import EVENTS_CHANNEL, get_client
 from app.services.player import get_or_create_user
 
 router = APIRouter()
@@ -94,7 +94,7 @@ async def game_socket(
 
 async def redis_event_listener() -> None:
     """Redis pub/sub orqali barcha instance'lardan voqealarni qabul qiladi."""
-    pubsub = redis_client.pubsub()
+    pubsub = (await get_client()).pubsub()
     await pubsub.subscribe(EVENTS_CHANNEL)
     try:
         async for message in pubsub.listen():

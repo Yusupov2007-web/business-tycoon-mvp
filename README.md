@@ -69,24 +69,28 @@ Keyin:
 
 `DEV_MODE=true` bo‘lganda Telegram'siz ham kirish mumkin: frontend `VITE_DEV_USER_ID` orqali demo foydalanuvchi sifatida ishlaydi.
 
-### Mahalliy ishlab chiqish (Docker'siz)
+### Mahalliy ishlab chiqish (Docker'siz, eng tez)
+
+PostgreSQL va Redis o‘rnatish **shart emas**: `.env` da `DB_URL_OVERRIDE=sqlite+aiosqlite:///./tycoon.db` qo‘yiladi, Redis mavjud bo‘lmasa backend avtomatik xotira rejimiga o‘tadi (reyting faqat shu jarayon ichida saqlanadi).
 
 ```bash
-# 1) PostgreSQL va Redis ni alohida ishga tushiring, so'ng:
+# 1) Backend
 cd backend
 python -m venv .venv
 .venv\Scripts\activate        # Linux/Mac: source .venv/bin/activate
 pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
 
-# 2) Bot (aloqidor terminalda)
+# 2) Bot (ixtiyoriy: BOT_TOKEN bo'lsa, alohida terminalda)
 python -m app.bot.bot
 
-# 3) Frontend
-cd frontend
+# 3) Frontend (aloqida terminalda)
+cd ../frontend
 npm install
 npm run dev
 ```
+
+Vite proxy `/api` va `/ws` so‘rovlarini avtomatik `localhost:8000` ga yo‘naltiradi. O‘yin: http://localhost:5173.
 
 ---
 

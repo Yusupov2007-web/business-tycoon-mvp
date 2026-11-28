@@ -12,12 +12,15 @@ class Base(DeclarativeBase):
     """Barcha ma'lumotlar bazasi modellarining asosiy klassi."""
 
 
+# SQLite mahalliy sinov uchun ishlatilganda pre_ping va ulanish hovuzi sozlamalari
+# aiosqlite bilan mos kelmaydi, shuning uchun ular faqat PostgreSQL uchun yoqiladi.
+_is_sqlite = settings.database_url.startswith("sqlite")
+
 engine = create_async_engine(
     settings.database_url,
     echo=settings.debug,
-    pool_pre_ping=True,
-    pool_size=10,
-    max_overflow=20,
+    pool_pre_ping=not _is_sqlite,
+    **({} if _is_sqlite else {"pool_size": 10, "max_overflow": 20}),
 )
 
 SessionLocal = async_sessionmaker(
