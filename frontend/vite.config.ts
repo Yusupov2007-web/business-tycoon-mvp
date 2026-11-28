@@ -6,5 +6,13 @@ export default defineConfig({
   server: {
     host: true,
     port: 5173,
+    // Mahalliy ishda API va WebSocket so'rovlarini backend'ga yo'naltiramiz.
+    proxy: {
+      '/api': 'http://localhost:8000',
+      '/ws': {
+        target: 'ws://localhost:8000',
+        ws: true,
+      },
+    },
   },
 })
