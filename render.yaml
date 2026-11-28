@@ -1,0 +1,25 @@
+# Render Blueprint: Dashboard'dan "New > Blueprint" bilan tanlanadi.
+# Barcha sozlamalar shu faylda, qo'lda hech narsa kiritish shart emas.
+
+services:
+  - type: web
+    name: business-tycoon
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: DEV_MODE
+        value: "true"
+      - key: DEBUG
+        value: "false"
+      - key: ENVIRONMENT
+        value: development
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: DB_URL_OVERRIDE
+        value: sqlite+aiosqlite:///./tycoon.db
+      - key: VITE_DEV_USER_ID
+        value: "1001"
+      - key: TICK_SECONDS
+        value: "30"

@@ -94,6 +94,19 @@ Vite proxy `/api` va `/ws` so‘rovlarini avtomatik `localhost:8000` ga yo‘nal
 
 ---
 
+## ☁️ Render.com ga o'rnatish (eng oson)
+
+1. GitHub repositoriyasini Render hisobingizga ulang.
+2. Dashboard → **New + → Blueprint** → `business-tycoon-mvp` repositoriyasini tanlang. `render.yaml` barcha sozlamalarni o‘zi o‘rnatadi.
+3. Yoki qo‘lda: **New + → Web Service** → repo tanlang, Runtime = **Docker**, Health Check Path = `/health`.
+4. Deploy tugmasini bosing. Tayyor bo‘lgach Render bergan `https://...onrender.com` manzilida o‘yin ochiladi.
+
+Demo rejim ishlaydi: `DEV_MODE=true`, PostgreSQL/Redis kerak emas. **Eslatma:** bepul rejada fayl tizimi doimiy emas — server qayta ishga tushganda SQLite ma’lumotlari nolga qaytadi. Doimiy saqlash uchun Render Postgres ulanish satrini `DB_URL_OVERRIDE` o‘rniga qo‘ying.
+
+Bot va domen tayyor bo‘lgach Render Dashboard → Environment ga `DEV_MODE=false`, `BOT_TOKEN`, `WEBAPP_URL`, `CORS_ORIGINS` qiymatlarini kiriting va qayta deploy qiling.
+
+---
+
 ## 🖥️ Serverga o'rnatish (demo rejim)
 
 Linux serverda bitta komanda yetarli (git, Python 3, Node.js/npm bo‘lishi kerak):
