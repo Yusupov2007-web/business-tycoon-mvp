@@ -94,6 +94,20 @@ Vite proxy `/api` va `/ws` so‘rovlarini avtomatik `localhost:8000` ga yo‘nal
 
 ---
 
+## 🖥️ Serverga o'rnatish (demo rejim)
+
+Linux serverda bitta komanda yetarli (git, Python 3, Node.js/npm bo‘lishi kerak):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Yusupov2007-web/business-tycoon-mvp/main/deploy.sh | sudo bash
+```
+
+Skript loyihani `/opt/business-tycoon` ga yuklaydi, frontend’ni quradi, `.env` yaratadi va `business-tycoon` systemd xizmatini ishga tushiradi. Keyin **http://SERVER_IP:8000** manzilida o‘yin ochiladi. Loglar: `journalctl -u business-tycoon -f`.
+
+Bu demo rejim: `DEV_MODE=true`, PostgreSQL va Redis kerak emas. Bot va HTTPS domen tayyor bo‘lgach `.env` da `DEV_MODE=false` qilib, haqiqiy `BOT_TOKEN`/`WEBAPP_URL`/`CORS_ORIGINS` qiymatlarini kiriting va `sudo systemctl restart business-tycoon` bajaring.
+
+---
+
 ## 🤖 Telegram botini sozlash
 
 1. [@BotFather](https://t.me/BotFather) orqali bot yarating va tokenni `.env` ga kiriting.
