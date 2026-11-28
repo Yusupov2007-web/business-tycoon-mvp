@@ -65,7 +65,10 @@ services:
         condition: service_healthy
 
   frontend:
-    build: ./frontend
+    build:
+      context: ./frontend
+      args:
+        VITE_DEV_USER_ID: ${VITE_DEV_USER_ID:-1001}
     container_name: tycoon_frontend
     restart: unless-stopped
     ports:

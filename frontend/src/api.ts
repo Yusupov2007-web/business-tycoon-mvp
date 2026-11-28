@@ -9,7 +9,9 @@ function requestHeaders(): Record<string, string> {
   const headers: Record<string, string> = { 'Content-Type': 'application/json' }
   if (initData) {
     headers['X-Telegram-Init-Data'] = initData
-  } else if (import.meta.env.DEV) {
+  } else if (DEV_USER_ID) {
+    // Telegram oynasida initData bo'lmaganda demo kirish ishlatiladi.
+    // Backendda DEV_MODE=false bo'lsa, bu sarlavha rad etiladi.
     headers['X-Dev-User-Id'] = DEV_USER_ID
   }
   return headers
@@ -63,7 +65,7 @@ export function websocketUrl(): string {
   const initData = getInitData()
   if (initData) {
     url.searchParams.set('init_data', initData)
-  } else if (import.meta.env.DEV) {
+  } else if (DEV_USER_ID) {
     url.searchParams.set('dev_user_id', DEV_USER_ID)
   }
   return url.toString()
