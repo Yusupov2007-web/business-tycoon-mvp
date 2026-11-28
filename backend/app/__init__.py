@@ -1,0 +1,1 @@
+"""BUSINESS TYCOON backend application."""
