@@ -24,6 +24,25 @@ from app.services.economy import apply_tick
 logger = logging.getLogger("tycoon")
 
 
+async def _start_bot():
+    """Telegram botni fon rejimida ishga tushiradi (BOT_TOKEN bo'lsa)."""
+    if not settings.bot_configured:
+        logger.info("BOT_TOKEN sozlanmagan — bot o'tkazib yuborildi")
+        return None, None
+
+    try:
+        from aiogram import Bot
+        from app.bot.bot import dp
+
+        bot = Bot(token=settings.bot_token)
+        task = asyncio.create_task(dp.start_polling(bot, handle_signals=False))
+        logger.info("Telegram bot polling boshlandi")
+        return bot, task
+    except Exception:
+        logger.exception("Botni ishga tushirishda xatolik")
+        return None, None
+
+
 async def economy_loop() -> None:
     """Har TICK_SECONDS soniyada barcha o'yinchilar daromadini hisoblaydi."""
     while True:
@@ -57,11 +76,18 @@ async def lifespan(app: FastAPI):
 
     listener = asyncio.create_task(ws_api.redis_event_listener())
     ticker = asyncio.create_task(economy_loop())
-    yield
-    ticker.cancel()
-    listener.cancel()
-    await asyncio.gather(ticker, listener, return_exceptions=True)
-    await close_redis()
+    bot, bot_task = await _start_bot()
+    try:
+        yield
+    finally:
+        ticker.cancel()
+        listener.cancel()
+        if bot_task:
+            bot_task.cancel()
+        await asyncio.gather(ticker, listener, *((bot_task,) if bot_task else ()), return_exceptions=True)
+        if bot:
+            await bot.session.close()
+        await close_redis()
 
 
 app = FastAPI(
