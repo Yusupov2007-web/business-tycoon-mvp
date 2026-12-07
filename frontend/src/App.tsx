@@ -20,6 +20,7 @@ export default function App() {
   const [toast, setToast] = useState<ToastMessage | null>(null)
   const [busy, setBusy] = useState(false)
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState<string | null>(null)
   const refreshTimer = useRef<number | undefined>(undefined)
 
   const load = useCallback(async () => {
@@ -30,8 +31,10 @@ export default function App() {
   useEffect(() => {
     initTelegram()
     load()
+      .then(() => setLoadError(null))
       .catch((error: unknown) => {
         const message = error instanceof Error ? error.message : 'Serverga ulanib bo‘lmadi'
+        setLoadError(message)
         setToast({ message, kind: 'error' })
       })
       .finally(() => setLoading(false))
@@ -106,22 +109,34 @@ export default function App() {
 
   if (!state) {
     if (loading) return <LoadingScreen />
+    const isAuthError =
+      !!loadError &&
+      (loadError.toLowerCase().includes('avtorizatsiya') ||
+        loadError.toLowerCase().includes('initdata') ||
+        loadError.toLowerCase().includes('401'))
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-ink-950 px-6 text-center">
         <span className="text-5xl">📡</span>
-        <h1 className="text-lg font-bold text-white">Server bilan aloqa yo‘q</h1>
+        <h1 className="text-lg font-bold text-white">
+          {isAuthError ? 'Telegram orqali kirish kerak' : 'Server bilan aloqa yo‘q'}
+        </h1>
         <p className="text-sm text-slate-400">
-          Backend ishga tushganligini va internet ulanishini tekshiring.
+          {isAuthError
+            ? "Bu o'yin Telegram Mini App ichida ochiladi. Botdagi “🎮 O'yinni ochish” tugmasini bosing. (Agar brauzerda sinamoqchi bo‘lsangiz, serverda DEV_MODE=true bo‘lishi kerak.)"
+            : 'Backend ishga tushganligini va internet ulanishini tekshiring.'}
         </p>
+        {loadError && <p className="text-xs text-rose-300">Xato: {loadError}</p>}
         <button
           onClick={() => {
             setLoading(true)
-            load().catch((error: unknown) => {
-              setToast({
-                message: error instanceof Error ? error.message : 'Qayta urinish muvaffaqiyatsiz',
-                kind: 'error',
+            load()
+              .then(() => setLoadError(null))
+              .catch((error: unknown) => {
+                const message = error instanceof Error ? error.message : 'Qayta urinish muvaffaqiyatsiz'
+                setLoadError(message)
+                setToast({ message, kind: 'error' })
               })
-            }).finally(() => setLoading(false))
+              .finally(() => setLoading(false))
           }}
           className="rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white"
         >
