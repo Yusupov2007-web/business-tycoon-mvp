@@ -37,7 +37,9 @@ def validate_init_data(init_data: str) -> TelegramIdentity:
         raise HTTPException(status_code=401, detail="initData tarkibida hash yo'q")
 
     data_check_string = "\n".join(f"{key}={value}" for key, value in sorted(pairs.items()))
-    secret_key = hashlib.sha256(settings.bot_token.encode()).digest()
+
+    # Telegramning rasmiy algoritmi: secret = HMAC_SHA256("WebAppData", bot_token)
+    secret_key = hmac.new(b"WebAppData", settings.bot_token.encode(), hashlib.sha256).digest()
     expected_hash = hmac.new(
         secret_key, data_check_string.encode("utf-8"), hashlib.sha256
     ).hexdigest()
